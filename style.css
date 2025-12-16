@@ -43,3 +43,105 @@ body {
   border-radius: 50px; /* ปุ่มกลมมน */
   padding: 6px 20px;
 }
+/* ============================
+   ส่วนเสริม: Image Hover Effect
+   ============================ */
+.hover-img-card {
+  border-radius: 16px; /* มุมโค้งมน */
+  overflow: hidden; /* ซ่อนส่วนที่ภาพขยายเกินขอบ */
+  position: relative; /* เพื่อให้วาง overlay ทับได้ */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* เงาเบาๆ */
+  height: 200px; /* กำหนดความสูงให้เท่ากัน */
+}
+
+.hover-img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ให้ภาพเต็มพื้นที่โดยไม่เบี้ยว */
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* ตั้งค่าการเคลื่อนไหวให้ลื่นไหล */
+}
+
+/* เมื่อเอาเมาส์ชี้ที่การ์ด -> ให้ภาพข้างในขยาย */
+.hover-img-card:hover img {
+  transform: scale(1.12); /* ขยาย 12% */
+}
+
+/* เลเยอร์สีดำจางๆ ทับภาพ (Overlay) */
+.hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* สีดำโปร่งแสง 40% */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0; /* ซ่อนไว้ก่อน */
+  transition: opacity 0.4s ease;
+}
+
+/* เมื่อเอาเมาส์ชี้ -> แสดง Overlay */
+.hover-img-card:hover .hover-overlay {
+  opacity: 1;
+}
+
+/* ไอคอนและข้อความตรงกลาง Overlay */
+.hover-content {
+  text-align: center;
+  color: white;
+  transform: translateY(20px); /* ดันลงไปข้างล่างนิดหน่อยก่อน */
+  transition: transform 0.4s ease;
+}
+
+/* เมื่อเอาเมาส์ชี้ -> ดันไอคอนขึ้นมาตรงกลาง */
+.hover-img-card:hover .hover-content {
+  transform: translateY(0);
+}
+/* ============================
+   ส่วนเสริม: Logo Styling
+   ============================ */
+.logo-container {
+  padding-top: 40px;
+  padding-bottom: 20px;
+  text-align: center;
+}
+
+.main-logo {
+  width: 120px; /* ขนาดโลโก้ */
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%; /* ทำเป็นวงกลม */
+  border: 5px solid #ffffff; /* ขอบสีขาว */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* เงาฟุ้งๆ */
+
+  /* Animation ให้โลโก้ลอยขึ้นลงเบาๆ */
+  animation: floatLogo 3s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  } /* ลอยขึ้น 10px */
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.club-title {
+  font-weight: 800;
+  color: #4e54c8; /* สีเดียวกับธีมหลัก */
+  margin-top: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+/* ตั้งค่า body หลัก */
+body {
+  font-family: "Kanit", sans-serif;
+  min-height: 100vh;
+  position: relative; /* เพื่อให้พื้นหลังอ้างอิงตำแหน่งได้ */
+  overflow-x: hidden; /* ป้องกัน Scroll แนวนอนเกินขอบ */
+}

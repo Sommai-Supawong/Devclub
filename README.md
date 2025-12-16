@@ -79,6 +79,7 @@
 3. ใช้ชื่อผู้ใช้และรหัสผ่านที่ตั้งไว้ในการล็อกอิน (ค่าเริ่มต้น: admin / 1234)
 4. หลังจากล็อกอินแล้ว คุณสามารถเพิ่ม แก้ไข หรือลบข้อมูลสมาชิกได้
 5. คลิกที่ปุ่ม "Logout" เมื่อคุณทำรายการเสร็จสิ้น
+6. หากต้องการเปิดใช้งานผ่านเน็ตสาธารณะ ใช้คำสั่ง `php -S localhost:8000 & ./ngrok http 8000` เพื่อรัน PHP กับ Ngrok
 
 ---
 
@@ -87,6 +88,7 @@
 3. Use configured username and password to log in (default: admin / 1234)
 4. After logging in, you can add, edit, or delete member information
 5. Click "Logout" when you're done with administration tasks
+6. If you need to expose the application publicly, use the command `php -S localhost:8000 & ./ngrok http 8000` to run PHP with Ngrok
 
 ## ข้อมูลประจำระบบ / Default Credentials
 
@@ -113,6 +115,6 @@
 ---
 
 - Add multi-level user roles management
-- Add reporting and statistics system  
+- Add reporting and statistics system
 - Add automatic backup functionality
 - Add advanced search and filtering features
